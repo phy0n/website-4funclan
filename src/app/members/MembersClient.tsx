@@ -22,16 +22,10 @@ const getDiscordAssetUrl = (appId: string, assetId: string) => {
 const ROLE_PRIORITY: Record<string, number> = {
     "OWNER": 1,
     "CO OWNER": 2,
-    "EXECUTIVE": 2.5,
-    "MANAGER": 3,
-    "HEAD DIVISION": 3.5,
-    "STAFF DIVISION": 4,
-    "TRAINEE": 4.5,
-    "DARKSIDE HANDLER": 5,
-    "FEARLESS HANDLER": 5.5,
-    "DARKSIDE": 6,
-    "FEARLESS": 6.5,
-    "STREAMER": 7,
+    "ADMIN": 3,
+    "STAFF": 4,
+    "GOODBOY": 5,
+    "STREAMER": 6,
     "MEMBER": 8
 };
 
@@ -49,17 +43,11 @@ const getRoleStyle = (role: string) => {
     switch (role) {
         case "OWNER": return "text-white";
         case "CO OWNER": return "text-blue-400";
-        case "EXECUTIVE": return "text-fuchsia-400";
-        case "MANAGER": return "text-purple-400";
-        case "HEAD DIVISION": return "text-indigo-400";
-        case "STAFF DIVISION": return "text-cyan-400";
-        case "TRAINEE": return "text-lime-400";
-        case "DARKSIDE HANDLER": return "text-red-400";
-        case "FEARLESS HANDLER": return "text-orange-400";
-        case "DARKSIDE": return "text-red-500";
-        case "FEARLESS": return "text-orange-400";
-        case "STREAMER": return "text-yellow-400";
+        case "ADMIN": return "text-fuchsia-400";
+        case "STAFF": return "text-cyan-400";
         case "MEMBER": return "text-zinc-400";
+        case "GOODBOY": return "text-purple-400";
+        case "STREAMER": return "text-yellow-400";
         default: return "text-zinc-500";
     }
 };
@@ -68,17 +56,11 @@ const getRoleBannerColor = (role: string) => {
     switch (role) {
         case "OWNER": return "bg-white";
         case "CO OWNER": return "bg-blue-600";
-        case "EXECUTIVE": return "bg-fuchsia-500";
-        case "MANAGER": return "bg-purple-500";
-        case "HEAD DIVISION": return "bg-indigo-500";
-        case "STAFF DIVISION": return "bg-cyan-500";
-        case "TRAINEE": return "bg-lime-400";
-        case "DARKSIDE HANDLER": return "bg-red-400";
-        case "FEARLESS HANDLER": return "bg-orange-400";
-        case "DARKSIDE": return "bg-primary";
-        case "FEARLESS": return "bg-orange-500";
-        case "STREAMER": return "bg-yellow-500";
+        case "ADMIN": return "bg-fuchsia-500";
+        case "STAFF": return "bg-cyan-500";
         case "MEMBER": return "bg-zinc-700";
+        case "GOODBOY": return "bg-purple-500";
+        case "STREAMER": return "bg-yellow-500";
         default: return "bg-gray-600";
     }
 };
@@ -225,7 +207,7 @@ export default function MembersClient({ initialMembers }: { initialMembers: Memb
         return matchesFilter && matchesSearch && matchesStatus;
     });
 
-    const ALL_ROLES = ["ALL", "OWNER", "CO OWNER", "EXECUTIVE", "MANAGER", "HEAD DIVISION", "STAFF DIVISION", "TRAINEE", "DARKSIDE HANDLER", "FEARLESS HANDLER", "DARKSIDE", "FEARLESS", "STREAMER", "MEMBER"];
+    const ALL_ROLES = ["ALL", "OWNER", "CO OWNER", "ADMIN", "STAFF", "GOODBOY", "STREAMER", "MEMBER"];
 
     const selectedRobloxIdMatch = selectedMember?.robloxProfile?.match(/users\/(\d+)/);
     const selectedRobloxId = selectedRobloxIdMatch ? parseInt(selectedRobloxIdMatch[1]) : null;
@@ -414,7 +396,7 @@ export default function MembersClient({ initialMembers }: { initialMembers: Memb
                                         <span className="font-bold text-xs md:text-sm text-zinc-500 w-28 shrink-0 tracking-widest uppercase">Name</span>
                                         <div className="flex items-center gap-3">
                                             <span className="font-bold text-base md:text-lg text-zinc-200">:</span>
-                                            <span className="font-bold text-base md:text-lg text-white uppercase truncate">{selectedMember.name}</span>
+                                            <span className="font-bold text-base md:text-lg text-white truncate">{selectedMember.name}</span>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-4">

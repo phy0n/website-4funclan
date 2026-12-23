@@ -83,43 +83,7 @@ const StaffProfile = ({ name, discordId, description, showRoleDesc, horizontal =
   );
 };
 
-interface Division {
-  title: string;
-  description: string;
-  head: StaffMemberProps[];
-  staff: StaffMemberProps[];
-}
-
 export default function StaffClient() {
-  const divisions: Division[] = [
-    {
-      title: "Member Relations",
-      description: "Welcoming new members, mingling with the community, and fostering a friendly clan environment.",
-      head: [],
-      staff: []
-    },
-    {
-      title: "Moderation",
-      description: "Managing tickets, resolving conflicts, and enforcing clan rules.",
-      head: [],
-      staff: [
-        { name: "4moca", discordId: "1313494943456821320", description: "Moderator" }
-      ]
-    },
-    {
-      title: "Recording",
-      description: "Recording gameplay, editing clips, and managing our social media presence.",
-      head: [],
-      staff: []
-    },
-    {
-      title: "Event Organizer",
-      description: "Preparing and hosting clan events, managing participants, and creating mini-games.",
-      head: [],
-      staff: []
-    }
-  ];
-
   return (
     <div className="relative w-full bg-[#0a0a0a] min-h-screen pb-32 pt-28 md:pt-40 text-white font-sans overflow-hidden">
 
@@ -132,7 +96,7 @@ export default function StaffClient() {
             Staff Structure
           </h1>
           <p className="text-zinc-400 font-medium text-xs md:text-sm lg:text-lg leading-relaxed max-w-2xl mx-auto px-4 md:px-0">
-            The organizational structure and division of responsibilities to ensure the 4Fun clan continues to grow and stays organized.
+            The organizational structure and roles that ensure the 4Fun clan continues to grow and stays organized.
           </p>
         </div>
       </div>
@@ -144,8 +108,12 @@ export default function StaffClient() {
 
           <RoleCard
             title="OWNER"
-            desc="The highest decision maker and founder of the clan."
-            members={[{ name: "4Vo1d", discordId: "877885373152362528", description: "The Founder" }]}
+            desc="The highest decision makers and founders of the clan."
+            members={[
+              { name: "4Vo1d", discordId: "877885373152362528", description: "Owner" },
+              { name: "4Belial", discordId: "280009332127432704", description: "Owner" },
+              { name: "4Ciwa", discordId: "573939052785434636", description: "Owner" }
+            ]}
           />
 
           <TreeLine />
@@ -159,85 +127,21 @@ export default function StaffClient() {
           <TreeLine />
 
           <RoleCard
-            title="EXECUTIVE"
-            desc="Manages all aspects of the clan under the approval of the Owner/Co-Owner."
-            members={[{ name: "4phy", discordId: "494169184175915019", description: "Executive" }]}
+            title="ADMIN"
+            desc="Oversees daily clan operations and keeps the staff team coordinated."
+            members={[]}
           />
 
           <TreeLine />
 
           <RoleCard
-            title="MANAGER"
-            desc="Manages internal operations, ensuring the clan runs according to the Executive's directives."
-            members={[]}
+            title="STAFF"
+            desc="Handles day-to-day clan operations and supports the community."
+            members={[
+              { name: "4moca", discordId: "1313494943456821320", description: "Staff" }
+            ]}
           />
 
-        </div>
-
-        {/* HORIZONTAL LINE FOR BRANCHES */}
-        <div className="hidden lg:block relative w-full h-16">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 h-8 w-[1px] bg-white/10"></div>
-          <div className="absolute top-8 left-[12.5%] right-[12.5%] h-[1px] bg-white/10"></div>
-          <div className="absolute top-8 left-[12.5%] h-8 w-[1px] bg-white/10"></div>
-          <div className="absolute top-8 left-[37.5%] h-8 w-[1px] bg-white/10"></div>
-          <div className="absolute top-8 left-[62.5%] h-8 w-[1px] bg-white/10"></div>
-          <div className="absolute top-8 left-[87.5%] h-8 w-[1px] bg-white/10"></div>
-        </div>
-
-        {/* HORIZONTAL LINE FOR BRANCHES (Mobile) */}
-        <div className="lg:hidden w-[1px] h-16 bg-white/10 mx-auto mb-8"></div>
-
-        {/* DIVISIONS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 relative">
-          {divisions.map((div, i) => (
-            <div
-              key={i}
-              className="flex flex-col relative items-center text-center"
-            >
-              <div className="pt-6 pb-4 relative z-10 flex flex-col items-center min-h-[130px] md:min-h-[140px] lg:min-h-[160px]">
-                <h3 className="text-lg md:text-xl font-bold uppercase tracking-widest text-white mb-2">{div.title}</h3>
-                <p className="text-xs md:text-sm text-zinc-400 leading-relaxed max-w-sm">
-                  {div.description}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-6 w-full">
-
-                <div className="flex flex-col items-center">
-                  <p className="text-[10px] text-zinc-600 font-bold tracking-[0.2em] mb-4 uppercase">HEAD DIVISION</p>
-                  {div.head.length > 0 ? (
-                    <div className="flex flex-row justify-center gap-6 flex-wrap">
-                      {div.head.map((member, idx) => <StaffProfile key={idx} {...member} />)}
-                    </div>
-                  ) : (
-                    <div className="flex flex-col items-center w-full group opacity-50">
-                      <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-dashed border-white/30 flex items-center justify-center bg-white/[0.02] mb-4">
-                        <User className="w-8 h-8 md:w-10 md:h-10 text-white/30" strokeWidth={1.5} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="w-full h-px bg-white/10 my-1"></div>
-
-                <div className="flex flex-col items-center">
-                  <p className="text-[10px] text-zinc-600 font-bold tracking-[0.2em] mb-4 uppercase">STAFF DIVISION</p>
-                  {div.staff.length > 0 ? (
-                    <div className="flex flex-row justify-center gap-6 flex-wrap">
-                      {div.staff.map((member, idx) => <StaffProfile key={idx} {...member} />)}
-                    </div>
-                  ) : (
-                    <div className="flex flex-col items-center w-full group opacity-50">
-                      <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-dashed border-white/30 flex items-center justify-center bg-white/[0.02] mb-4">
-                        <User className="w-8 h-8 md:w-10 md:h-10 text-white/30" strokeWidth={1.5} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* SEPARATOR */}
@@ -253,21 +157,16 @@ export default function StaffClient() {
               Division Management
             </h2>
             <p className="text-zinc-400 font-medium text-xs md:text-sm leading-relaxed max-w-2xl mx-auto px-4">
-              Non-staff specialized roles dedicated to organizing, testing, and managing our competitive divisions (Darkside & Fearless).
+              Non-staff specialized roles dedicated to organizing, testing, and managing our competitive Darkside division.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 w-full max-w-4xl mx-auto relative mb-12">
+        <div className="grid grid-cols-1 gap-8 lg:gap-12 w-full max-w-4xl mx-auto relative mb-12">
           <RoleCard
             title="DARKSIDE HANDLER"
             desc="Handling Darkside operations, organizing practice sessions, and managing related recordings."
             members={[]}
-          />
-          <RoleCard
-            title="FEARLESS HANDLER"
-            desc="Handling Fearless operations, organizing Bladeball practice sessions, competitive matches, and division recruitment."
-            members={[{ name: "4phy", discordId: "494169184175915019", description: "Fearless Handler" }]}
           />
         </div>
 
@@ -277,16 +176,27 @@ export default function StaffClient() {
 }
 
 function RoleCard({ title, desc, members }: { title: string, desc: string, members: StaffMemberProps[] }) {
+  const multiple = members.length > 1;
+
   return (
-    <div className="relative z-10 flex flex-col items-center text-center py-6 px-2 md:p-8 w-full max-w-lg mx-auto">
+    <div className={`relative z-10 flex flex-col items-center text-center py-6 px-2 md:p-8 w-full ${multiple ? "max-w-lg md:max-w-3xl" : "max-w-lg"} mx-auto`}>
       <h2 className="text-lg md:text-2xl font-bold uppercase tracking-[0.2em] text-white mb-6 md:mb-10">{title}</h2>
 
       {members.length > 0 ? (
-        <div className="flex flex-col w-full">
-          {members.map((member, i) => (
-            <StaffProfile key={i} {...member} showRoleDesc={desc} />
-          ))}
-        </div>
+        <>
+          <div className={multiple ? "flex flex-row flex-wrap justify-center gap-6 md:gap-10 w-full" : "flex flex-col w-full"}>
+            {members.map((member, i) => (
+              multiple ? (
+                <div key={i} className="w-28 md:w-36 shrink-0">
+                  <StaffProfile {...member} />
+                </div>
+              ) : (
+                <StaffProfile key={i} {...member} showRoleDesc={desc} />
+              )
+            ))}
+          </div>
+          {multiple && <p className="text-xs md:text-sm text-zinc-500 max-w-[280px] md:max-w-md leading-relaxed mt-4">{desc}</p>}
+        </>
       ) : (
         <div className="w-full flex flex-col items-center opacity-50">
           <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-dashed border-white/30 flex items-center justify-center bg-white/[0.02] mb-4">
