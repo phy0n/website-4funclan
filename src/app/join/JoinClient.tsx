@@ -79,7 +79,7 @@ export default function JoinClient({ targetDate }: JoinClientProps) {
 
           <div className="mt-16 w-full max-w-sm">
             <a
-              href="https://discord.gg/dhDyagJhsw"
+              href="https://discord.gg/2zNnz4ZSX7"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center w-full py-4 bg-primary text-white hover:bg-white hover:text-black font-black uppercase tracking-widest text-xs transition-all shadow-lg shadow-primary/20 hover:shadow-white/20">

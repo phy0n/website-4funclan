@@ -20,7 +20,7 @@ export default function Footer() {
           <Image src="/img/4F.webp" alt="4Fun Logo" width={36} height={36} className="rounded-sm object-cover md:w-11 md:h-11" />
         </Link>
         <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
-          <a href="https://discord.gg/dhDyagJhsw" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors font-bold text-[10px] md:text-sm uppercase tracking-wider">
+          <a href="https://discord.gg/2zNnz4ZSX7" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors font-bold text-[10px] md:text-sm uppercase tracking-wider">
             Discord
           </a>
           <a href="https://www.roblox.com/communities/144778500/4F-COMMUNITY" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors font-bold text-[10px] md:text-sm uppercase tracking-wider">
