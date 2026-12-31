@@ -13,7 +13,7 @@ export default function Navbar() {
   const { t, language, toggleLanguage } = useLanguage();
   const pathname = usePathname();
 
-  const isKnownPage = ['/', '/gallery', '/members', '/rules', '/join', '/staff', '/guidebook'].includes(pathname);
+  const isKnownPage = ['/', '/gallery', '/members', '/rules', '/staff', '/guidebook'].includes(pathname);
   if (!isKnownPage) return null;
 
   return (
@@ -31,10 +31,6 @@ export default function Navbar() {
               {t("nav_home")}
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all group-hover:w-full"></span>
             </Link>
-            <Link href="/members" className="hover:text-white transition-colors relative group py-1">
-              {t("nav_members")}
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all group-hover:w-full"></span>
-            </Link>
             <Link href="/gallery" className="hover:text-white transition-colors relative group py-1">
               {t("nav_gallery")}
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all group-hover:w-full"></span>
@@ -45,10 +41,6 @@ export default function Navbar() {
             </Link>
             <Link href="/staff" className="hover:text-white transition-colors relative group py-1">
               STAFF
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all group-hover:w-full"></span>
-            </Link>
-            <Link href="/join" className="hover:text-white transition-colors relative group py-1">
-              JOIN US
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all group-hover:w-full"></span>
             </Link>
             <div className="flex items-center gap-4 ml-4">
@@ -92,9 +84,6 @@ export default function Navbar() {
                 <Link href="/" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors">
                   {t("nav_home")}
                 </Link>
-                <Link href="/members" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors">
-                  {t("nav_members")}
-                </Link>
                 <Link href="/gallery" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors">
                   {t("nav_gallery")}
                 </Link>
@@ -103,9 +92,6 @@ export default function Navbar() {
                 </Link>
                 <Link href="/staff" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors">
                   STAFF
-                </Link>
-                <Link href="/join" onClick={() => setIsOpen(false)} className="hover:text-white transition-colors">
-                  JOIN US
                 </Link>
                 <Link href="https://discord.gg/2zNnz4ZSX7" target="_blank" onClick={() => setIsOpen(false)} className="mt-8 bg-primary text-white text-center px-6 py-3 rounded-none font-black hover:bg-white hover:text-black transition-all">
                   {t("nav_discord")}

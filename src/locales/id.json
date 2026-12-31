@@ -1,6 +1,5 @@
 {
   "nav_home": "BERANDA",
-  "nav_members": "ANGGOTA",
   "nav_gallery": "GALERI",
   "nav_rules": "ATURAN",
   "nav_discord": "JOIN DISCORD",
@@ -8,7 +7,7 @@
   "home_hero_title2": "4Fun Clan",
   "home_hero_desc": "Komunitas solid buat mabar dan chill bareng. Kita bukan sekadar klan biasa, kita ini keluarga.",
   "home_hero_btn_discord": "JOIN DISCORD",
-  "home_hero_btn_members": "KENALAN SAMA MEMBER",
+  "home_hero_btn_gallery": "LIHAT GALERI",
   "home_hero_scroll": "Geser ke bawah",
   "home_feat1_title": "Eksklusif",
   "home_feat1_desc": "Kualitas di atas kuantitas. Kita bener-bener selektif milih member biar semuanya pas dan sefrekuensi sama klan kita.",

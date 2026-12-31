@@ -2,6 +2,7 @@
 
 import { Users, Mic, Footprints, Swords, Cuboid, Gamepad2, Shield, Crown, Flame } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import RandomGalleryPreview from "@/components/RandomGalleryPreview";
 import membersData from "@/data/members.json";
 import { useLanguage } from "@/context/LanguageContext";
@@ -51,9 +52,9 @@ export default function Home() {
             <a href="https://discord.gg/2zNnz4ZSX7" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto px-8 py-4 bg-primary text-white font-black text-sm md:text-base uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center">
               {t("home_hero_btn_discord")}
             </a>
-            <a href="/members" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-black text-sm md:text-base uppercase tracking-widest hover:bg-white/10 transition-all text-center backdrop-blur-sm">
-              {t("home_hero_btn_members")}
-            </a>
+            <Link href="/gallery" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-black text-sm md:text-base uppercase tracking-widest hover:bg-white/10 transition-all text-center backdrop-blur-sm">
+              {t("home_hero_btn_gallery")}
+            </Link>
           </div>
         </div>
         <div className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4 opacity-50 hidden md:flex">
@@ -156,9 +157,9 @@ export default function Home() {
                 {t("home_moments_desc")}
               </p>
             </div>
-            <a href="/gallery" className="inline-flex px-8 py-4 bg-transparent border border-white/20 text-white font-black text-sm md:text-base uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center">
+            <Link href="/gallery" className="inline-flex px-8 py-4 bg-transparent border border-white/20 text-white font-black text-sm md:text-base uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center">
               {t("home_moments_btn")}
-            </a>
+            </Link>
           </div>
 
           <RandomGalleryPreview />

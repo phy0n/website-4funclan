@@ -1,6 +1,5 @@
 {
   "nav_home": "HOME",
-  "nav_members": "MEMBERS",
   "nav_gallery": "GALLERY",
   "nav_rules": "RULES",
   "nav_discord": "JOIN DISCORD",
@@ -8,7 +7,7 @@
   "home_hero_title2": "4Fun Clan",
   "home_hero_desc": "Just a solid community playing and chilling together. We're more than just a clan, we're family.",
   "home_hero_btn_discord": "JOIN DISCORD",
-  "home_hero_btn_members": "MEET MEMBERS",
+  "home_hero_btn_gallery": "VIEW GALLERY",
   "home_hero_scroll": "Scroll",
   "home_feat1_title": "Exclusive",
   "home_feat1_desc": "Quality over quantity. We carefully select our members to ensure that everyone perfectly fits into our established culture.",

@@ -110,9 +110,9 @@ export default function StaffClient() {
             title="OWNER"
             desc="The highest decision makers and founders of the clan."
             members={[
-              { name: "4Vo1d", discordId: "877885373152362528", description: "Owner" },
-              { name: "4Belial", discordId: "280009332127432704", description: "Owner" },
-              { name: "4Ciwa", discordId: "573939052785434636", description: "Owner" }
+              { name: "Vo1d", discordId: "877885373152362528", description: "Owner" },
+              { name: "Belial", discordId: "280009332127432704", description: "Owner" },
+              { name: "Ciwa", discordId: "573939052785434636", description: "Owner" }
             ]}
           />
 
@@ -138,7 +138,7 @@ export default function StaffClient() {
             title="STAFF"
             desc="Handles day-to-day clan operations and supports the community."
             members={[
-              { name: "4moca", discordId: "1313494943456821320", description: "Staff" }
+              { name: "moca", discordId: "1313494943456821320", description: "Staff" }
             ]}
           />
 
